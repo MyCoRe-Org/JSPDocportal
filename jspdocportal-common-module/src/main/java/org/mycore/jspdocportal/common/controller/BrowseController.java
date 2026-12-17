@@ -116,9 +116,11 @@ public class BrowseController {
             result.setAction("browse");
             result.setQuery(request.getParameter("q"));
             result.setMask("");
-            for(String fq: request.getParameterValues("fq")) {
-                if(StringUtils.isNotBlank(fq)) {
-                result.getFilterQueries().add(fq);
+            if (request.getParameter("fq") != null) {
+                for (String fq : request.getParameterValues("fq")) {
+                    if (StringUtils.isNotBlank(fq)) {
+                        result.getFilterQueries().add(fq);
+                    }
                 }
             }
         }
@@ -141,7 +143,7 @@ public class BrowseController {
             if (request.getParameter("_add-filter") != null) {
                 for (String s : request.getParameterValues("_add-filter")) {
                     if (!s.trim().endsWith(":") && s.contains(":")) {
-                        String key =s.substring(0, s.indexOf(":"));
+                        String key = s.substring(0, s.indexOf(":"));
                         String values = s.substring(s.indexOf(':') + 1);
                         for (String val : values.trim().split("\\s+")) {
                             String f = key + ":" + val;

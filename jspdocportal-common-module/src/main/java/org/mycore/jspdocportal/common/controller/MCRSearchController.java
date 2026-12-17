@@ -61,7 +61,7 @@ public class MCRSearchController {
     private static final Logger LOGGER = LogManager.getLogger();
 
     public static final Namespace NS_XED = Namespace.getNamespace("xed", "http://www.mycore.de/xeditor");
-    
+
     private static final String VIEW = MCRConfiguration2.getStringOrThrow("MCR.JSPDocportal.SearchController.View");
 
     private static final Pattern REGEX_XML_EMPTY_ELEMENTS =
@@ -86,7 +86,7 @@ public class MCRSearchController {
 
     @GET
     @Path("/{mask}")
-    @SuppressWarnings({"PMD.NcssCount", "PMD.CognitiveComplexity", "PMD.NPathComplexity"})
+    @SuppressWarnings({ "PMD.NcssCount", "PMD.CognitiveComplexity", "PMD.NPathComplexity" })
     public Response defaultRes(@PathParam(PARAM_MASK) String mask, @Context HttpServletRequest request,
         @Context HttpServletResponse response) {
         Map<String, Object> model = new HashMap<>();
@@ -134,9 +134,11 @@ public class MCRSearchController {
             showMask.set(false);
             showResults.set(true);
         }
-        for(String fq: request.getParameterValues("fq")) {
-            if(StringUtils.isNotBlank(fq)) {
-            result.getFilterQueries().add(fq);
+        if (request.getParameter("fq") != null) {
+            for (String fq : request.getParameterValues("fq")) {
+                if (StringUtils.isNotBlank(fq)) {
+                    result.getFilterQueries().add(fq);
+                }
             }
         }
 
@@ -244,7 +246,8 @@ public class MCRSearchController {
                     // hide result
                     MCRTrackedAction changeData = session.getChangeTracker().getLastChange();
                     if (changeData != null) {
-                        if (changeData.getMessage().contains("target org.mycore.frontend.xeditor.target.MCRInsertTarget")
+                        if (changeData.getMessage()
+                            .contains("target org.mycore.frontend.xeditor.target.MCRInsertTarget")
                             || changeData.getMessage()
                                 .contains("target org.mycore.frontend.xeditor.target.MCRRemoveTarget")
                             || changeData.getMessage().contains("target remove")
