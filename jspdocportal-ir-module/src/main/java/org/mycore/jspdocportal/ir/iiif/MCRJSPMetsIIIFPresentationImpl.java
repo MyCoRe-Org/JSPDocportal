@@ -147,7 +147,7 @@ public class MCRJSPMetsIIIFPresentationImpl extends MCRIIIFPresentationImpl {
         if (MCRObjectID.isValid(id)) {
             mcrid = MCRObjectID.getInstance(id);
         } else {
-            String localID = id.contains("/") ? id : id.replaceFirst("_", "/");
+            String localID = normalizeIdentifier(id);
             Optional<MCRPIRegistrationInfo> optRegInfo = MCRPIManager.getInstance().getInfo(localID, MCRLocalID.TYPE);
             if (optRegInfo.isPresent()) {
                 mcrid = MCRObjectID.getInstance(optRegInfo.get().getMycoreID());
