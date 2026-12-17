@@ -105,8 +105,8 @@
       <field name="ir.creator.sort"><xsl:value-of select="normalize-space($var_name_sort)"></xsl:value-of></field>
       
       <xsl:choose>
-        <xsl:when test="//service/servstates/servstate[@classid='state']/@categid='reserved'">
-          <field name="ir.title.result">{concat('[Reserviert] ', (//metadata/def.modsContainer/modsContainer[@type='reserved']/mods:mods/mods:note[@type='provisional_title'])[1])}</field>
+        <xsl:when test="ancestor::mycoreobject//service/servstates/servstate[@classid='state']/@categid='reserved'">
+          <field name="ir.title.result">{concat('[Reserviert] ', (ancestor::mycoreobject//metadata/def.modsContainer/modsContainer[@type='reserved']/mods:mods/mods:note[@type='provisional_title'])[1])}</field>
         </xsl:when>
         <xsl:otherwise>
           <xsl:for-each select="mods:titleInfo[@usage='primary']">
@@ -185,17 +185,17 @@
   	  	<xsl:for-each select="mods:name[mods:role/mods:roleTerm/@valueURI='http://id.loc.gov/vocabulary/relators/aut' or mods:role/mods:roleTerm[@authority='marcrelator']='aut' or mods:role/mods:roleTerm[@authority='marcrelator']='cre'] ">
   	  		<field name="ir.creator_all"><xsl:value-of select="mods:namePart[@type='termsOfAddress']" /><xsl:value-of select="' '"/><xsl:value-of select="mods:namePart[@type='given']" /><xsl:value-of select="' '"/><xsl:value-of select="mods:namePart[@type='family']" /></field>
   	    </xsl:for-each>
-  		<xsl:for-each select="//mods:titleInfo/*">
+  		<xsl:for-each select=".//mods:titleInfo/*">
   			<field name="ir.title_all"><xsl:value-of select="text()" /></field>
   		</xsl:for-each>
-        <xsl:for-each select="//mods:note[@type='titlewordindex']">
+        <xsl:for-each select=".//mods:note[@type='titlewordindex']">
           <field name="ir.title_all"><xsl:value-of select="text()" /></field>
         </xsl:for-each>
         
-          <xsl:for-each select="//mods:location//*">
+          <xsl:for-each select=".//mods:location//*">
             <field name="ir.location_all"><xsl:value-of select="text()" /></field>
           </xsl:for-each>
-          <xsl:for-each select="//mods:name//*">
+          <xsl:for-each select=".//mods:name//*">
             <field name="ir.creator_all"><xsl:value-of select="text()" /></field>
           </xsl:for-each>
           
