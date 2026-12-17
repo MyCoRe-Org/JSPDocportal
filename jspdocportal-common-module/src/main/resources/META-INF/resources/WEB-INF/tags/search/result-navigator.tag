@@ -56,7 +56,7 @@
         <a class="ir-nav-search-btn-prev btn btn-primary btn-sm ${result.current == 0 ? 'disabled invisible' :''}"
            href="${pageContext.request.contextPath}/do/search?_search=${result.id}&amp;_hit=${result.current-1}"
            title="<fmt:message key="Webpage.Searchresult.prevPage.hint" />"><i class="fa fa-chevron-left"></i></a>
-        <a class="ir-nav-search-btn-next btn btn-primary btn-sm ${result.current == numHits - 1 ? 'disabled invisible' : ''}"
+        <a class="ir-nav-search-btn-next btn btn-primary btn-sm ms-2 ${result.current == numHits - 1 ? 'disabled invisible' : ''}"
            href="${pageContext.request.contextPath}/do/search?_search=${result.id}&amp;_hit=${result.current+1}"
            title="<fmt:message key="Webpage.Searchresult.nextPage.hint" />"><i class="fa fa-chevron-right"></i></a>
       </div>
