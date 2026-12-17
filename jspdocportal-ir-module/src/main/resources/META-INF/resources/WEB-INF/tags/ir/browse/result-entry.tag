@@ -64,7 +64,7 @@
     </c:if>
     <p class="card-text">${entry.data['ir.originInfo.result']}</p>
     <c:choose>
-      <c:when test="${entry.data['category'].contains('doctype:histbest')}">
+      <c:when test="${entry.listData['category'].contains('doctype:histbest')}">
         <c:if test="${not empty(entry.data['purl'])}">
           <p class="card-text">${fn:replace(entry.data['purl'], 'http://purl.uni-rostock.de','https://purl.uni-rostock.de')}</p>
         </c:if>
@@ -86,24 +86,24 @@
         </c:choose>
       </span>
       <c:choose>
-        <c:when test="${fn:contains(entry.data['ir.accesscondition_class.facet'], 'restrictedaccess')}">
+        <c:when test="${fn:contains(entry.listData['ir.accesscondition_class.facet'], 'restrictedaccess')}">
           <span class="badge ir-badge ir-badge-restrictedaccess">
             <fmt:message key="OMD.ir.docdetails.header.access.restricted" /> <img style="height:1em;padding:0 .25em" src="${WebApplicationBaseURL}images/logo_Closed_Access.png"/> <fmt:message key="OMD.ir.docdetails.header.access" />            
           </span>
         </c:when>
-        <c:when test="${fn:contains(entry.data['ir.accesscondition_class.facet'], 'closedaccess')}">
+        <c:when test="${fn:contains(entry.listData['ir.accesscondition_class.facet'], 'closedaccess')}">
           <span class="badge ir-badge ir-badge-closedaccess">
             <fmt:message key="OMD.ir.docdetails.header.access.closed" /> <img style="height:1em;padding:0 .25em" src="${WebApplicationBaseURL}images/logo_Closed_Access.png"/> <fmt:message key="OMD.ir.docdetails.header.access" />
           </span>
         </c:when>
-        <c:when test="${fn:contains(entry.data['ir.accesscondition_class.facet'], 'openaccess')}">
+        <c:when test="${fn:contains(entry.listData['ir.accesscondition_class.facet'], 'openaccess')}">
           <span class="badge ir-badge ir-badge-openaccess">
             <fmt:message key="OMD.ir.docdetails.header.access.open" /> <img style="height:1em;padding:0 .25em" src="${WebApplicationBaseURL}images/logo_Open_Access.png"/> <fmt:message key="OMD.ir.docdetails.header.access" />
           </span>
         </c:when>
       </c:choose>
       
-      <c:if test="${fn:contains(entry.data['ir.contains_msg.facet'], 'ocr')}">
+      <c:if test="${fn:contains(entry.listData['ir.contains_msg.facet'], 'ocr')}">
         <span class="badge ir-badge ir-badge-ocr">
           <fmt:message key="OMD.ir.docdetails.header.label.ocr" />
         </span>
@@ -111,7 +111,7 @@
       
       <mcr:hasAccess var="hasAccess" permission="edit" />
       <c:if test="${hasAccess}">
-        <c:forEach var="s" items="${entry.data['ir.state_class.facet']}">
+        <c:forEach var="s" items="${entry.listData['ir.state_class.facet']}">
           <c:if test="${not fn:contains(s, 'state:published')}">
             <span class="badge ir-badge text-bg-warning">${fn:replace(fn:replace(fn:replace(s, ']',''), '[',''),'state:','')}</span>
           </c:if>
@@ -123,7 +123,7 @@
     <div class="img-thumbnail float-end ir-result-image">
       <div style="position:relative;text-align:center">
           <c:choose>
-            <c:when test="${entry.data['category'].contains('derivate_types:cover') or entry.data['category'].contains('derivate_types:fulltext')}">
+            <c:when test="${entry.listData['category'].contains('derivate_types:cover') or entry.listData['category'].contains('derivate_types:fulltext')}">
               <a href="${url}" id="thumbnail_${entry.mcrid}" style="display:inline-block;min-height:2em"></a>
               <script>
      	        let image_${entry.mcrid} = new Image();
@@ -148,7 +148,7 @@
               <img style="width:128px" src="${WebApplicationBaseURL}images/filetypeicons/bundle.png" />
             </a>
           </c:when>
-          <c:when test="${entry.data['category'].contains('doctype:data')}">
+          <c:when test="${entry.listData['category'].contains('doctype:data')}">
             <a href="${url}">
               <img style="width:128px" src="${WebApplicationBaseURL}images/filetypeicons/data.png" />
             </a>
