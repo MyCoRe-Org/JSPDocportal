@@ -106,9 +106,11 @@
         if (field && value) {
           // Punkte in IDs müssen im QuerySelector via CSS.escape() mit '\.' ersetzt werden
           // Input-Element mit ID suchen und Wert setzen (falls Element existiert)
-          document.querySelector('input#' + CSS.escape(field))?.value = decodeURIComponent(value);
-         }
-       }
+          let inp = document.querySelector('input#' + CSS.escape(field));
+          if(inp){
+            inp.value = decodeURIComponent(value);
+          }
+        }
       });
 		</script>
 		</div>
