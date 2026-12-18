@@ -74,10 +74,9 @@ public abstract class MCRAbstractWorkflowMgr implements MCRWorkflowMgr {
         mcrObj.getService().setState(createStateCategory(STATE_NEW));
         mcrObj.getService().addFlag(FLAG_EDITEDBY, MCRUserManager.getCurrentUser().getUserID());
         mcrObj.getStructure();
-        try {
+        try (MCRHibernateTransactionWrapper _ = new MCRHibernateTransactionWrapper()) {
             MCRMetadataManager.create(mcrObj);
             execution.setVariable(MCRBPMNMgr.WF_VAR_MCR_OBJECT_ID, mcrObj.getId().toString());
-
             MCRBPMNUtils.saveMCRObjectToWorkflowDirectory(mcrObj);
         } catch (MCRAccessException e) {
             LOGGER.error(e);
@@ -90,7 +89,7 @@ public abstract class MCRAbstractWorkflowMgr implements MCRWorkflowMgr {
         MCRObjectID mcrObjID =
             MCRObjectID.getInstance(String.valueOf(execution.getVariable(MCRBPMNMgr.WF_VAR_MCR_OBJECT_ID)));
         MCRExpandedObject mcrObj = MCRMetadataManager.retrieveMCRExpandedObject(mcrObjID);
-        try (MCRHibernateTransactionWrapper unusedTw = new MCRHibernateTransactionWrapper()) {
+        try (MCRHibernateTransactionWrapper _ = new MCRHibernateTransactionWrapper()) {
             mcrObj.getService().removeFlags(FLAG_EDITEDBY);
             mcrObj.getService().addFlag(FLAG_EDITEDBY, MCRUserManager.getCurrentUser().getUserID());
 
@@ -114,7 +113,7 @@ public abstract class MCRAbstractWorkflowMgr implements MCRWorkflowMgr {
             .getInstance(String.valueOf(execution.getVariable(MCRBPMNMgr.WF_VAR_MCR_OBJECT_ID)));
         if (MCRMetadataManager.exists(mcrObjID)) {
             mcrObj = MCRMetadataManager.retrieveMCRObject(mcrObjID);
-            try (MCRHibernateTransactionWrapper unusedTw = new MCRHibernateTransactionWrapper()) {
+            try (MCRHibernateTransactionWrapper _ = new MCRHibernateTransactionWrapper()) {
                 mcrObj.getService().setState(createStateCategory(STATE_DELETED));
                 mcrObj.getService().removeFlags(FLAG_EDITEDBY);
                 MCRMetadataManager.delete(mcrObj);
@@ -139,36 +138,38 @@ public abstract class MCRAbstractWorkflowMgr implements MCRWorkflowMgr {
         if (!StringUtils.isBlank(title)) {
             der.getDerivate().getTitles().add(new MCRMetaLangText("title", "de", null, 0, "plain", title));
         }
-        if (!StringUtils.isBlank(label)) {
-            if (MCRCategoryDAO.obtainInstance().exist(new MCRCategoryID("derivate_types", label))) {
-                der.getDerivate().getClassifications()
-                    .add(new MCRMetaClassification("classification", 0, null, "derivate_types", label));
-            } else {
-                LOGGER.warn("Classification 'derivate_types' does not contain a category with ID: {}", label);
-            }
-        }
-
-        if (MCRAccessManager.checkPermission("create-" + owner.getBase())
-            || MCRAccessManager.checkPermission("create-" + owner.getTypeId())) {
-            MCRExpandedObject mcrObj = MCRBPMNUtils.loadMCRObjectFromWorkflowDirectory(owner);
-            if (der.getId().getNumberAsInteger() == 0) {
-                MCRObjectID newDerID = MCRMetadataManager.getMCRObjectIDGenerator()
-                    .getNextFreeId(der.getId().getBase());
-                der.setId(newDerID);
-                try {
-                    MCRMetadataManager.create(der);
-                } catch (MCRAccessException e) {
-                    LOGGER.error(e);
+        try (MCRHibernateTransactionWrapper _ = new MCRHibernateTransactionWrapper()) {
+            if (!StringUtils.isBlank(label)) {
+                if (MCRCategoryDAO.obtainInstance().exist(new MCRCategoryID("derivate_types", label))) {
+                    der.getDerivate().getClassifications()
+                        .add(new MCRMetaClassification("classification", 0, null, "derivate_types", label));
+                } else {
+                    LOGGER.warn("Classification 'derivate_types' does not contain a category with ID: {}", label);
                 }
-                MCRBPMNUtils.saveMCRDerivateToWorkflowDirectory(der);
             }
-            der.setOrder(mcrObj.getStructure().getDerivates().size() + 1);
-            mcrObj.getStructure().addDerivate(MCRMetaEnrichedLinkIDFactory.obtainInstance().getDerivateLink(der));
-            MCRBPMNUtils.saveMCRObjectToWorkflowDirectory(mcrObj);
 
-        } else {
-            throw new MCRPersistenceException(
-                "You do not have \"create\" permission on " + der.getId().getTypeId() + ".");
+            if (MCRAccessManager.checkPermission("create-" + owner.getBase())
+                || MCRAccessManager.checkPermission("create-" + owner.getTypeId())) {
+                MCRExpandedObject mcrObj = MCRBPMNUtils.loadMCRObjectFromWorkflowDirectory(owner);
+                if (der.getId().getNumberAsInteger() == 0) {
+                    MCRObjectID newDerID = MCRMetadataManager.getMCRObjectIDGenerator()
+                        .getNextFreeId(der.getId().getBase());
+                    der.setId(newDerID);
+                    try {
+                        MCRMetadataManager.create(der);
+                    } catch (MCRAccessException e) {
+                        LOGGER.error(e);
+                    }
+                    MCRBPMNUtils.saveMCRDerivateToWorkflowDirectory(der);
+                }
+                der.setOrder(mcrObj.getStructure().getDerivates().size() + 1);
+                mcrObj.getStructure().addDerivate(MCRMetaEnrichedLinkIDFactory.obtainInstance().getDerivateLink(der));
+                MCRBPMNUtils.saveMCRObjectToWorkflowDirectory(mcrObj);
+
+            } else {
+                throw new MCRPersistenceException(
+                    "You do not have \"create\" permission on " + der.getId().getTypeId() + ".");
+            }
         }
         return der;
     }
