@@ -30,9 +30,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
-import org.apache.commons.collections4.map.LRUMap;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.solr.client.solrj.SolrClient;
@@ -52,6 +52,9 @@ import org.mycore.common.config.MCRConfiguration2;
 import org.mycore.solr.MCRSolrIndexRegistryManager;
 import org.mycore.solr.auth.MCRSolrAuthenticationLevel;
 import org.mycore.solr.auth.MCRSolrAuthenticationManager;
+
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -103,6 +106,12 @@ public class MCRSearchResultDataBean implements Serializable {
         this.id = UUID.randomUUID().toString();
     }
 
+    private static Cache<String, MCRSearchResultDataBean> SEARCH_RESULT_DATA_CACHE = CacheBuilder.newBuilder()
+        .expireAfterAccess(15, TimeUnit.MINUTES)
+        .maximumSize(1000)
+        .build();
+
+    /*
     public static void addSearchresultToSession(HttpServletRequest request, MCRSearchResultDataBean searchresult) {
         @SuppressWarnings("unchecked")
         Map<String, MCRSearchResultDataBean> map = (LRUMap<String, MCRSearchResultDataBean>) request.getSession()
@@ -123,8 +132,17 @@ public class MCRSearchResultDataBean implements Serializable {
         }
         return map.get(searchID);
     }
+    */
 
-    @SuppressWarnings({"PMD.NcssCount", "PMD.CognitiveComplexity", "PMD.NPathComplexity"})
+    public static void addSearchresultToSession(HttpServletRequest request, MCRSearchResultDataBean searchresult) {
+        SEARCH_RESULT_DATA_CACHE.put(searchresult.getId(), searchresult);
+    }
+
+    public static MCRSearchResultDataBean retrieveSearchresultFromSession(HttpServletRequest request, String searchID) {
+        return SEARCH_RESULT_DATA_CACHE.getIfPresent(searchID);
+    }
+
+    @SuppressWarnings({ "PMD.NcssCount", "PMD.CognitiveComplexity", "PMD.NPathComplexity" })
     public void doSearch() {
         solrQueryResponse = null;
         SolrClient solrClient = MCRSolrIndexRegistryManager.requireMainIndex().getClient();
