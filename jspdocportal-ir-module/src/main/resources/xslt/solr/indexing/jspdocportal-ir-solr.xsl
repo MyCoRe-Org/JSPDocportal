@@ -25,24 +25,24 @@
 
 	<xsl:template match="structure">   
       <!-- online type of derivate -->
-      <xsl:for-each select="/mycoreobject/structure/derobjects/derobject">
+      <xsl:for-each select="./derobjects/derobject">
          <field name="derivateLabel"><xsl:value-of select="classification[@classid='derivate_types']/@categid" /></field>
       </xsl:for-each>
-      <xsl:for-each select="/mycoreobject/structure/derobjects/derobject[classification[@classid='derivate_types'][@categid='cover']][1]">
+      <xsl:for-each select="./derobjects/derobject[classification[@classid='derivate_types'][@categid='cover']][1]">
    		 <xsl:if test="string-length(maindoc)>0">
-     			<field name="ir.cover_url">file/<xsl:value-of select="/mycoreobject/@ID" />/<xsl:value-of select="@xlink:href" />/<xsl:value-of select="maindoc" /></field>
+     			<field name="ir.cover_url">file/<xsl:value-of select="ancestor::mycoreobject/@ID" />/<xsl:value-of select="@xlink:href" />/<xsl:value-of select="maindoc" /></field>
      	 </xsl:if>
       </xsl:for-each>
      
-      <xsl:for-each select="/mycoreobject/structure/derobjects/derobject[classification[@classid='derivate_types'][@categid='fulltext']][1]">
+      <xsl:for-each select="./derobjects/derobject[classification[@classid='derivate_types'][@categid='fulltext']][1]">
           <xsl:if test="string-length(maindoc)>0">
-            <field name="ir.pdffulltext_url">file/<xsl:value-of select="/mycoreobject/@ID" />/<xsl:value-of select="@xlink:href" />/<xsl:value-of select="maindoc" /></field>
+            <field name="ir.pdffulltext_url">file/<xsl:value-of select="ancestor::mycoreobject/@ID" />/<xsl:value-of select="@xlink:href" />/<xsl:value-of select="maindoc" /></field>
           </xsl:if>
       </xsl:for-each>
       
-      <xsl:for-each select="/mycoreobject/structure/derobjects/derobject[classification[@classid='derivate_types'][@categid='REPOS_METS']][1]">
+      <xsl:for-each select="./derobjects/derobject[classification[@classid='derivate_types'][@categid='REPOS_METS']][1]">
            <xsl:if test="string-length(maindoc)>0">
-             <field name="ir.reposmets_url">file/<xsl:value-of select="/mycoreobject/@ID" />/<xsl:value-of select="@xlink:href" />/<xsl:value-of select="maindoc" /></field>
+             <field name="ir.reposmets_url">file/<xsl:value-of select="ancestor::mycoreobject/@ID" />/<xsl:value-of select="@xlink:href" />/<xsl:value-of select="maindoc" /></field>
            </xsl:if>
       </xsl:for-each>
   </xsl:template>
