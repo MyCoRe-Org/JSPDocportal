@@ -35,7 +35,7 @@ import org.mycore.datamodel.metadata.MCRObject;
  */
 public class MCRSetStableServdateEventHandler extends MCREventHandlerBase {
 
-    public static final String SERVDATE_TYPE_STABLE = "stable";
+    public static final String SERVDATE_TYPE_STABLE = "mcr:stable";
     public static final long DAYS_IN_WAITING = 10;
 
     @Override
