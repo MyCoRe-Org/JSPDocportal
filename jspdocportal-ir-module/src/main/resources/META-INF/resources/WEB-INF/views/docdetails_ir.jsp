@@ -68,7 +68,7 @@
         </div>
       </div>
       <div class="row">  
-        <div class="col-12 col-md-8"><%--main area --%>
+        <div class="col-12 col-xl-8"><%--main area --%>
           <div class="row">
             <div class="col">
               <div class="ir-docdetails-header">
