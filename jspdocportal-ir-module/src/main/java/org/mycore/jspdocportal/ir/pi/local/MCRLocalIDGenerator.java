@@ -25,8 +25,9 @@ import org.mycore.pi.exceptions.MCRPersistentIdentifierException;
 public class MCRLocalIDGenerator extends MCRPIGenerator<MCRLocalID> {
 
     // initialize minimal ID to avoid conflicts on initial import
-    // LTS 2017: 251 / LTS 2021: 3301 / LTS 2022: 4001
-    private static final int MIN_ID = 4001;
+    // LTS 2017: 251 / LTS 2021: 3301 / LTS 2022: 4001 / LTS 26.06
+    // TODO use mycore.property
+    private static final int MIN_ID = 6101;
 
     private static final String PROP_RECORDIDENTIFIER_SOURCE = "Source";
     private static final Map<String, AtomicInteger> PATTERN_COUNT_MAP = new HashMap<>();
